@@ -1,0 +1,1 @@
+# Stock-frontend-angular
