@@ -1,0 +1,10 @@
+<aside class="stock-sidebar">
+        <button type="button" class="store-brand" (click)="ctx.selectSection('overview')"><span class="brand-icon">▰</span><span><b>Northstock</b><small>MERCHANT OPERATIONS</small></span></button>
+        <div class="side-label">WORKSPACE</div>
+        <nav aria-label="Store workspace">
+          @for (item of ctx.visibleNav(); track item.id) {
+            <button class="nav-item" [class.active]="ctx.section() === item.id" (click)="ctx.selectSection(item.id)"><span class="nav-icon">{{ item.icon }}</span>{{ item.label }}@if(item.id === 'inventory') { <span class="nav-count">{{ ctx.products().length }}</span> }</button>
+          }
+        </nav>
+        <div class="side-bottom"><div class="help-card"><span>✦</span><b>Need a hand?</b><small>Visit the help center</small></div><button class="store-profile" (click)="ctx.logout()"><span class="profile-avatar">{{ ctx.initials(ctx.currentUser()!.name) }}</span><span><b>{{ ctx.currentUser()!.name }}</b><small>{{ ctx.roleLabel(ctx.currentUser()!.role) }} · Sign out</small></span><span class="profile-more">↗</span></button></div>
+      </aside>

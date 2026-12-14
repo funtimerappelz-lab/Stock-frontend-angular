@@ -1,0 +1,4 @@
+<td><div class="product-cell"><span [class]="'product-thumb '+color">{{mark}}</span><span><b>{{name}}</b><small>Reorder at {{reorderAt}} units</small></span></div></td>
+<td class="muted-cell">{{sku}}</td><td>{{category}}</td><td>{{money(price)}}</td><td><b>{{stock}}</b> units</td>
+<td><span [class]="'status-pill '+statusClass"><i></i>{{status}}</span></td>
+<td>@if(canRestock){<button class="row-action" (click)="restock.emit(productId)">↥ Restock</button>}</td>
